@@ -16,7 +16,6 @@ use RestauranteLegal\Models\Bebida;
 use RestauranteLegal\Models\Sobremesa;
 use RestauranteLegal\Models\Marmita;
 
-
 //Teste de conexão com o banco de dados;
 //Cria um objeto (instância) da classe "Database" configurada para o banco.
 $meuBancoDeDados = new Database(); 
@@ -40,7 +39,6 @@ echo $meuPrato->getPratoHTML();
 
 //Adiciona uma quebra de linha para separar visualmente do próximo item.
 echo "<br><br>";
-
 
 //Criação e teste da classe Bebida;
 //Instancia um novo objeto "Bebida" passando ID, nome, volume, indicador alcoólico e preço.
@@ -84,5 +82,41 @@ try {
     echo $minhaSegundaSobremesa->getSobremesaHTML();
 } catch (\Throwable $th) {
     echo $th->getMessage();
+}
+
+echo "<br><br>";
+echo "======TESTE MARMITA======<br><br>";
+
+//O bloco "try" tenta executar a criação da marmita e a aplicação do desconto.
+//Caso algum setter ou o método "aplicarDesconto()" lance uma Exception (erro de regra de negócio), a execução pula direto para o "catch" sem travar o restante da página.
+try {
+    $minhaMarmita = new Marmita(1, "Frango Grelhado com Arroz, Feijão e Fritas", 23.90, "2026-11-25");
+    echo $minhaMarmita->getMarmitaHTML(); //Exibe na tela os dados iniciais da marmita formatados em HTML (incluindo o preço original).
+
+    //Chama o método "aplicarDesconto()" passando 15 (que representa 15%).
+    //Basicamente, ele calcula os 15% sobre o preço atual e subtrai desse valor, atualizando o atributo "$precoMarmita".
+    $minhaMarmita->aplicarDesconto(15);
+    echo "Preço após 15% de desconto: " . $minhaMarmita->getPrecoFormatado() . "<br><br>"; //Exibe o novo preço já atualizado com o desconto, obviamente formatado em reais (R$).
+} catch (\Throwable $th) {
+    echo "Erro ao criar/aplicar desconto na marmita: " . $th->getMessage() . "<br><br>"; //Captura qualquer exceção ou erro lançado durante a criação ou aplicação do desconto e exibe uma mensagem amigável com o motivo do erro.
+}
+
+try {
+    $marmitaDescontoInvalido = new Marmita(2, "Strogonoff de Frango com Arroz e Batata Palha", 24.90, "2026-11-26"); //Cria a segunda marmita válida
+
+    echo $marmitaDescontoInvalido->getMarmitaHTML(); //Exibe os dados da segunda marmita antes de testar o desconto inválido
+
+    //Tenta aplicar 120% de desconto (fora do intervalo permitido de 0% a 100%), o que vai disparar a exceção e cair no bloco catch logo abaixo.
+    $marmitaDescontoInvalido->aplicarDesconto(120);
+} catch (\Throwable $th) {
+    echo "Validação de desconto funcionando! Exceção capturada: " . $th->getMessage() . "<br><br>";
+}
+
+//Teste de validação do desconto fora do intervalo (0% a 100%)
+try {
+    $marmitaDescontoInvalido = new Marmita(2, "Bife Acebolado com Purê de Batata e Salada", 25.50, "2026-11-24"); //Cria uma segunda marmita válida para testar uma regra específica do método "aplicarDesconto()".
+    $marmitaDescontoInvalido->aplicarDesconto(120); //Tenta aplicar 120% de desconto (fora do intervalo permitido de 0% a 100%). Como esse valor é inválido, o método deve lançar uma "Exception" e interromper esta linha.
+} catch (\Throwable $th) {
+    echo "Validação de desconto funcionando! Exceção capturada: " . $th->getMessage() . "<br><br>"; //Se tudo der certo (que é o esperado 🙌🙌), o código cai aqui e exibe a mensagem da exceção lançada pela classe "Marmita" (lembrando que o valor do desconto deve estar entre 0% e 100%).
 }
 ?>

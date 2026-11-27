@@ -2,6 +2,7 @@
 namespace RestauranteLegal\Models;
 
 use Exception;
+use PDO;
 
 class Bebida { // Propriedades da classe Bebida
     private int $idBebida;

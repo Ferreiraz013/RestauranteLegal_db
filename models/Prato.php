@@ -2,13 +2,13 @@
 namespace RestauranteLegal\Models;
 
 use Exception;
+use PDO;
 
 class Prato { // Propriedades da classe Prato
     private int $idPrato;
     private string $nomePrato;
     private string $descricao;
     private float $preco;
-    private string $tabela = "pratos"; // Nome da tabela no banco de dados
 
     public function __construct(int $id, string $nomePrato, string $descricao, float $preco) {
         //$this->idPrato = $id;

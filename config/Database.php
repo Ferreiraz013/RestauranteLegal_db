@@ -3,9 +3,9 @@ namespace RestauranteLegal\Config;
 use PDO;
 class Database{
     private string $host = "localhost";
-    private string $database = "restaurantelegal_db";
+    private string $database = "restaurantelegal_db"; //Caso seja necessario ter que criar um novo banco no HeidiMySQL por estar usando o XAMPP não se esqueça de utilizar esse mesmo nome que esta no código!! Que no caso é esse "restaurantelegal_db"
     private string $user = "root";
-    private string $pwd = 'usbw';
+    private string $pwd = "usbw"; //Coloque "usbw" caso for usar o "UsbWebserver", mas se estiver usando o "XAMPP" é só colocar nada. Exemplo: "private string $pwd = "";"
     private string $port = "3306";
     private PDO|null $conexao;
 

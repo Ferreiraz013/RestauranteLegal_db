@@ -84,7 +84,7 @@ class Marmita {
 
     public function getMarmitaHTML(): string {
         return "====== MARMITA CRIADA COM SUCESSO ====== <br>
-                ID: " . $this->getIdMarmita() . " <br>
+                id: " . $this->getIdMarmita() . " <br>
                 Prato: " . $this->getPratoMarmita() . " <br>
                 Validade: " . $this->getValidadeMarmita() . " <br>
                 Preço: " . $this->getPrecoFormatado() . " <br><br>";
