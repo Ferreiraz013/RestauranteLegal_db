@@ -18,7 +18,7 @@ $db = $database->conectar();
 //Instancia um novo objeto BebidaDAO, passando a conexão com o banco de dados.
 $bebidaDAO = new BebidaDAO($db);
 
-try{
+try{ //Inicia um bloco try para capturar exceções que possam ocorrer durante a execução do código.
     $stmt = $bebidaDAO->getall(); //Chama o método getall() para buscar todas as bebidas.
     $num = $stmt->rowCount(); //Obtém o número de registros retornados.
 

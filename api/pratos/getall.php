@@ -12,14 +12,15 @@ require_once '../../DAO/PratoDAO.php';
 use RestauranteLegal\Config\Database;
 use RestauranteLegal\DAO\PratoDAO;
  
+try {
+
 // Instanciar o objeto Database e obter a conexão
 $database = new Database();
 $db = $database->conectar();
  
 // Instanciar o objeto PratoDAO, passando a conexão com o banco de dados
 $pratoDAO = new PratoDAO($db);
- 
-try {
+
     //colocar para demonstrar erro com coluna errada mas lá no método read em pizza
     // Chamar o método getall() para buscar as pizzas
     $stmt = $pratoDAO->getall();
